@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Time Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Firebase CDN (modular SDK) -->
+  <script type="module" src="app.js" defer></script>
+</head>
+<body>
+  <!-- Landing / Auth Section -->
+  <section id="auth-section">
+    <div class="auth-card">
+      <h1>AI Time Tracker</h1>
+      <p>Track your day, visualize your time.</p>
+
+      <form id="email-login-form">
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit">Login / Sign Up</button>
+      </form>
+
+      <button id="google-login-btn">Continue with Google</button>
+    </div>
+  </section>
+
+  <!-- Main App Section (hidden until logged in) -->
+  <section id="app-section" class="hidden">
+    <header class="app-header">
+      <input type="date" id="datePicker" />
+      <div class="header-right">
+        <span id="user-email"></span>
+        <button id="logout-btn">Logout</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Left: Time Tracker -->
+      <div class="tracker-panel">
+        <h2>Time Tracker</h2>
+        <p id="remaining-time">You have 1440 minutes left for this day</p>
+
+        <form id="activity-form">
+          <input type="text" id="activity-title" placeholder="Activity title" required />
+          <input type="number" id="activity-duration" placeholder="Duration (mins)" min="1" required />
+          <select id="activity-category">
+            <option value="">Select category (optional)</option>
+            <option>Work</option>
+            <option>Study</option>
+            <option>Health</option>
+            <option>Personal</option>
+            <option>Others</option>
+          </select>
+          <button type="submit">Add Activity</button>
+        </form>
+
+        <div id="error-msg" class="error"></div>
+
+        <ul id="activities-list"></ul>
+
+        <button id="analyse-btn" disabled>Analyse</button>
+      </div>
+
+      <!-- Right: Dashboard -->
+      <div class="dashboard-panel">
+        <h2>Dashboard</h2>
+        <div id="dashboard-content">
+          <!-- Filled dynamically -->
+        </div>
+      </div>
+    </main>
+  </section>
+</body>
+</html>
